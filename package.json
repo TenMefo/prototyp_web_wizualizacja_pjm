@@ -1,0 +1,34 @@
+{
+  "name": "migaj-pjm",
+  "version": "0.6.0",
+  "private": true,
+  "type": "module",
+  "description": "Lokalny prototyp wizualizacji PJM: szkielet, literowanie i przygotowanie animacji.",
+  "engines": {
+    "node": ">=22.15"
+  },
+  "scripts": {
+    "start": "node serwer.mjs",
+    "dev": "node --watch serwer.mjs",
+    "przygotowanie": "node skrypty/python.mjs moduly/przygotowanie/app.py",
+    "pomiar": "node skrypty/python.mjs moduly/przygotowanie/corpus.py",
+    "biblioteka": "node skrypty/python.mjs moduly/przygotowanie/build_library.py",
+    "test": "npm run test:python && npm run test:alfabet && npm run test:phrase && npm run test:llm && npm run test:spelling && npm run test:biblioteka && npm run test:serwer",
+    "test:python": "node skrypty/python.mjs -m unittest discover -s testy -p 'test_*.py'",
+    "test:alfabet": "node --test testy/alfabet.test.mjs",
+    "test:biblioteka": "node testy/check_library.mjs",
+    "test:web": "node skrypty/python.mjs testy/catalog_smoke.py && node skrypty/python.mjs testy/smoke.py dane/biblioteka/l01-001-02-czesc.json && node skrypty/python.mjs testy/alfabet_smoke.py",
+    "test:native": "node skrypty/python.mjs testy/native_smoke.py",
+    "test:serwer": "node --test testy/serwer.test.mjs",
+    "test:migracja": "node skrypty/python.mjs testy/migracja.py",
+    "test:avatar": "node skrypty/python.mjs testy/avatar_smoke.py",
+    "test:theme": "node skrypty/python.mjs testy/theme_smoke.py",
+    "test:phrase": "node --test testy/phrase.test.mjs",
+    "llm:start": "node moduly/llm/runtime.mjs",
+    "test:llm": "node --test testy/llm.test.mjs",
+    "test:spelling": "node --test testy/fingerspelling.test.mjs",
+    "test:llm:web": "node skrypty/python.mjs testy/llm_smoke.py",
+    "korekta:obrotow": "node skrypty/python.mjs moduly/przygotowanie/rotation_corpus.py",
+    "test:obroty:web": "node skrypty/python.mjs testy/rotation_smoke.py"
+  }
+}

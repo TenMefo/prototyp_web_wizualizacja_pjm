@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="240" height="252" viewBox="0 0 240 252" font-family="DM Sans, Helvetica Neue, Arial, sans-serif">
+  <title>PJM · D</title>
+  <g id="gest-d" inkscape:groupmode="layer" inkscape:label="Gest D">
+    <g id="dlon-d" inkscape:groupmode="layer" inkscape:label="Dłoń wektorowa" transform="translate(-12.25,17.50) scale(1.1500)" data-pivot="115.00 162.00">
+      <g id="obrys-d" inkscape:groupmode="layer" inkscape:label="Sylwetka i kontur">
+        <path d="M73.00 167.12C73.00 165.54 74.35 157.55 76.01 149.37C79.42 132.52 83.00 105.53 83.00 96.70C83.00 92.25 83.72 89.27 85.91 84.64C89.95 76.09 93.37 67.64 95.89 59.95C97.07 56.35 100.07 49.82 102.57 45.45C105.07 41.08 108.82 33.88 110.90 29.45C113.00 24.99 115.96 20.39 117.54 19.15C121.32 16.18 125.92 16.58 127.86 20.05C129.16 22.38 129.04 23.18 126.46 29.05C124.91 32.60 123.17 36.11 122.60 36.87C120.22 40.00 111.09 70.94 111.43 74.73C111.73 78.16 112.53 78.45 120.80 78.14C129.48 77.82 133.36 78.92 136.20 82.52C137.27 83.89 138.95 85.00 139.94 85.00C143.01 85.00 147.00 88.89 147.00 91.87C147.00 95.20 148.64 97.00 151.68 97.00C152.98 97.00 154.63 98.03 155.54 99.42C158.19 103.46 155.95 109.36 149.05 116.50C145.09 120.60 143.04 123.60 142.60 125.98C142.25 127.90 140.43 132.62 138.55 136.48C136.68 140.34 133.09 147.72 130.57 152.87C127.54 159.09 126.00 163.54 126.00 166.12L126.00 170.00 99.50 170.00L73.00 170.00 73.00 167.12Z" fill="#FFD8B5" fill-rule="evenodd" stroke="#3A2623" stroke-width="1.956521739130435" stroke-linejoin="round" />
+      </g>
+      <g id="detal-d" inkscape:groupmode="layer" inkscape:label="Linie palców">
+        <path d="M134.00 103.18C134.00 101.96 145.76 96.74 147.24 97.30C147.93 97.56 145.47 99.18 141.77 100.89C134.46 104.27 134.00 104.41 134.00 103.18ZM121.33 90.92C121.53 89.60 123.14 88.17 125.69 87.03C131.14 84.59 136.47 83.44 135.57 84.89C135.19 85.50 134.45 86.00 133.92 86.00C133.39 86.00 130.66 87.58 127.86 89.50C121.98 93.55 120.89 93.79 121.33 90.92ZM102.50 80.18C103.66 78.93 110.59 78.26 111.63 79.30C112.02 79.68 111.41 80.00 110.29 80.00C109.17 80.00 106.73 80.28 104.88 80.63C102.48 81.08 101.79 80.95 102.50 80.18ZM114.32 37.67C110.71 36.34 109.03 35.00 110.97 35.00C113.66 35.00 119.91 37.33 119.41 38.15C118.76 39.19 118.32 39.15 114.32 37.67ZM121.77 27.33C122.47 27.05 123.74 25.47 124.59 23.82C125.45 22.17 126.39 21.06 126.68 21.35C127.49 22.16 123.04 28.01 121.68 27.92C120.87 27.87 120.89 27.68 121.77 27.33Z" fill="#54352D" stroke="#54352D" stroke-width="0.4347826086956522" stroke-linejoin="round" fill-rule="evenodd" />
+      </g>
+    </g>
+  </g>
+  <g id="ruch-d" inkscape:groupmode="layer" inkscape:label="Kierunek ruchu" display="none">
+    <defs>
+      <marker id="strzalka-d" markerWidth="6.6" markerHeight="6.6" refX="5.5" refY="3.3" orient="auto">
+        <path d="M0 0 L6.6 3.3 0 6.6 Z" fill="#6A51A8" />
+      </marker>
+    </defs>
+    <path d="M157 61 C148 67 128 58 112 49" fill="none" stroke="#6A51A8" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#strzalka-d)" />
+  </g>
+</svg>

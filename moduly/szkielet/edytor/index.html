@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Migaj - Edytor</title><link rel="stylesheet" href="/wspolne/style.css"><link rel="stylesheet" href="/wspolne/theme.css"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 48 48%27%3E%3Crect width=%2748%27 height=%2748%27 rx=%2710%27 fill=%27%23644ba4%27/%3E%3Ctext x=%276%27 y=%2733%27 font-size=%2730%27 font-family=%27sans-serif%27 font-weight=%27bold%27 fill=%27white%27%3Em.%3C/text%3E%3C/svg%3E"></head>
+<body class="editor"><header class="top"><a class="brand" href="/" aria-label="Migaj - start">migaj.</a><nav aria-label="Narzędzia"><a href="/">Start</a><a href="/alfabet/">Alfabet</a><a href="/odtwarzacz/">Szkielet</a><a href="/edytor/" aria-current="page">Edytor</a><a href="/przygotowanie/">Przygotowanie</a></nav></header>
+<main><section class="page-intro"><h1>Korekta animacji</h1><p>Wybierz klatkę i przeciągnij staw. Zmiana od razu pojawi się na obu widokach. Powiększ dłoń, aby poprawić palce.</p></section>
+<div class="columns"><section class="card stack" aria-label="Widoki i oś czasu">
+<div class="row"><label>Powiększenie <select id="focus"><option value="body">Całe ciało</option><option value="upper">Górna część ciała</option><option value="wristL">Lewa dłoń</option><option value="wristR">Prawa dłoń</option><option value="head">Głowa</option></select></label>
+<label>Postać <select id="avatarMode"><option value="skeleton">Szkielet</option><option value="overlay">Postać + szkielet</option><option value="model">Postać 3D</option></select></label><button type="button" id="undo">Cofnij</button><button type="button" id="redo">Ponów</button></div>
+<div class="pair"><div class="stage"><h2>Przód</h2><canvas id="front" aria-label="Szkielet z przodu"></canvas></div>
+<div class="stage"><h2>Bok</h2><canvas id="side" aria-label="Szkielet z boku"></canvas></div></div>
+<p id="avatarStatus" class="status" role="status"></p><p class="legend"><span class="l">Fioletowy - lewa strona</span> - <span class="r">Rdzawy - prawa strona</span></p>
+<div class="row"><button id="play" class="primary" type="button">Odtwórz</button><button id="add" type="button">Dodaj klatkę tutaj</button><button id="duplicate" type="button">Powiel na końcu</button><button id="remove" type="button">Usuń klatkę</button></div>
+<div class="scrub"><input id="seek" aria-label="Czas animacji" type="range" min="0" max="1" value="0" step=".001"><output id="clock" class="time">0,00 s</output></div>
+<div id="frames" class="frames" aria-label="Klatki kluczowe"></div>
+</section>
+<aside class="card stack inspector compact">
+<div class="row"><button id="new" type="button">Nowa animacja</button><button id="download" type="button">Eksportuj JSON</button></div>
+<label>Otwórz animację JSON<input id="import" type="file" accept=".json,application/json"></label>
+<label>Nazwa słowa lub zwrotu<input id="word" maxlength="120"></label>
+<p id="sourceInfo" class="status"></p>
+<button id="save" class="primary" type="button">Zapisz w bibliotece</button>
+<p id="status" role="status" class="status"></p>
+<fieldset class="stack"><legend>Wybrana klatka</legend>
+<label>Czas klatki [s]<input id="frameTime" type="number" min="0" max="120" step=".001"></label>
+<p id="quality" class="status"></p>
+</fieldset>
+<fieldset class="stack"><legend>Wybrany staw</legend>
+<label>Staw<select id="joint"></select></label>
+<div class="control-grid"><label>X [m]<input id="x" type="number" step=".005"></label><label>Y [m]<input id="y" type="number" step=".005"></label><label>Z [m]<input id="z" type="number" step=".005"></label></div>
+<small>Wpisz pozycję lub przeciągnij punkt. Zasięg ograniczają długości kości.</small>
+</fieldset>
+<fieldset class="stack"><legend>Obrót głowy lub dłoni</legend>
+<label>Część<select id="part"><option value="head">Głowa</option><option value="handL">Lewa dłoń</option><option value="handR">Prawa dłoń</option></select></label>
+<div class="control-grid"><button data-rotate="0,-1">X −5°</button><button data-rotate="1,-1">Y −5°</button><button data-rotate="2,-1">Z −5°</button>
+<button data-rotate="0,1">X +5°</button><button data-rotate="1,1">Y +5°</button><button data-rotate="2,1">Z +5°</button></div>
+</fieldset>
+<details><summary>Mimika</summary><div id="face" class="stack"></div></details>
+</aside></div><footer class="stopka">Mateusz Parciak<br>Prototyp rozwiązania webowego do wizualizacji gestów Polskiego Języka Migowego</footer></main><script type="module" src="editor.mjs"></script></body></html>

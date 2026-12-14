@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Migaj - Odtwarzacz</title><link rel="stylesheet" href="/wspolne/style.css"><link rel="stylesheet" href="/wspolne/theme.css"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 48 48%27%3E%3Crect width=%2748%27 height=%2748%27 rx=%2710%27 fill=%27%23644ba4%27/%3E%3Ctext x=%276%27 y=%2733%27 font-size=%2730%27 font-family=%27sans-serif%27 font-weight=%27bold%27 fill=%27white%27%3Em.%3C/text%3E%3C/svg%3E"><script type="importmap">{"imports":{"three":"/alfabet/vendor/three.module.min.js"}}</script></head>
+<body><header class="top"><a class="brand" href="/" aria-label="Migaj - start">migaj.</a><nav aria-label="Narzędzia"><a href="/">Start</a><a href="/alfabet/">Alfabet</a><a href="/odtwarzacz/" aria-current="page">Szkielet</a><a href="/edytor/">Edytor</a><a href="/przygotowanie/">Przygotowanie</a></nav></header>
+<main class="player"><section class="page-intro"><h1>Odtwarzacz gestów PJM</h1><p>Przeglądaj gesty z lekcji Migam i układaj sekwencje do odtworzenia. Nazwy, źródła oraz jakość pomiarów są dostępne w bibliotece.</p></section>
+<div class="columns"><section class="card stack" aria-label="Odtwarzanie">
+<div class="stage"><h2 id="now">Podgląd szkieletu</h2><div class="player-views" id="views"><div><span>Przód</span><canvas id="canvas" aria-label="Animowany szkielet"></canvas></div><div id="profile"><span>Bok</span><canvas id="sideCanvas" aria-label="Animowany szkielet z boku"></canvas></div></div><div id="subtitle" class="subtitle" aria-label="Aktualnie przedstawiany gest" hidden></div></div>
+<div class="row"><button id="play" class="primary" type="button" disabled>Odtwórz</button><button id="stop" type="button">Od początku</button>
+<label>Tempo <select id="speed"><option value=".5">0,5×</option><option value="1" selected>1×</option><option value="1.5">1,5×</option></select></label>
+<label>Widok <select id="angle"><option value="both">Przód i bok</option><option value="front">Przód</option><option value="quarter">3/4</option><option value="side">Bok</option></select></label>
+<label>Postać <select id="avatarMode"><option value="skeleton">Szkielet</option><option value="overlay">Postać + szkielet</option><option value="model">Postać 3D</option></select></label><label>Kadr <select id="focus"><option value="upper">Górna część ciała</option><option value="body">Cała postać</option><option value="wristL">Lewa dłoń</option><option value="wristR">Prawa dłoń</option><option value="head">Twarz</option></select></label></div>
+<p id="avatarStatus" class="status" role="status"></p><p id="motionInfo" class="status"></p>
+<div class="scrub"><input id="seek" aria-label="Czas odtwarzania" type="range" min="0" max="0" value="0" step=".001"><output id="time" class="time">0,00 s</output></div><ul id="tokens" class="tokens" aria-label="Kolejność gestów"></ul>
+</section>
+<aside class="card stack">
+<label for="phrase">Słowo lub zdanie</label>
+<div class="phrase-field"><div id="phraseMirror" class="phrase-mirror" aria-hidden="true"></div><textarea id="phrase" placeholder="Wpisz tekst z gestami z biblioteki" maxlength="400" aria-describedby="phraseAnalysis"></textarea></div>
+<p id="phraseAnalysis" class="phrase-analysis status" role="status" hidden></p>
+<button id="sequence" class="primary" type="button">Odtwórz tekst</button>
+<p id="plannerInfo" class="status" role="status"></p><p id="status" class="status" role="status"></p>
+<div class="divider"><h2>Biblioteka gestów</h2><p id="catalogInfo" class="status">Wczytywanie katalogu…</p>
+<label>Znajdź gest<input type="search" id="search" placeholder="np. dzień dobry" autocomplete="off" aria-controls="library"></label>
+<button id="showLibrary" type="button" aria-controls="library" aria-expanded="false">Wyświetl wszystkie dostępne gesty</button>
+<div id="library" class="clips" aria-label="Dostępne gesty" hidden></div>
+<button id="more" type="button" hidden>Pokaż więcej</button>
+<label>Dodaj pliki JSON<input type="file" id="import" accept=".json,application/json" multiple></label></div>
+<button id="demo" type="button">Odtwórz próbę techniczną</button>
+</aside></div><footer class="stopka">Mateusz Parciak<br>Prototyp rozwiązania webowego do wizualizacji gestów Polskiego Języka Migowego</footer></main><script type="module" src="player.mjs"></script></body></html>

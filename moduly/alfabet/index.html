@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Literowanie PJM</title>
+  <link rel="stylesheet" href="./styl.css">
+  <link rel="stylesheet" href="/wspolne/theme.css">
+  <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+  <script type="module" src="./aplikacja.mjs"></script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 48 48%27%3E%3Crect width=%2748%27 height=%2748%27 rx=%2710%27 fill=%27%23644ba4%27/%3E%3Ctext x=%276%27 y=%2733%27 font-size=%2730%27 font-family=%27sans-serif%27 font-weight=%27bold%27 fill=%27white%27%3Em.%3C/text%3E%3C/svg%3E"></head>
+<body>
+  <header class="top"><a class="brand" href="/" aria-label="Migaj - start">migaj.</a><nav aria-label="Narzędzia"><a href="/">Start</a><a href="/alfabet/" aria-current="page">Alfabet</a><a href="/odtwarzacz/">Szkielet</a><a href="/edytor/">Edytor</a><a href="/przygotowanie/">Przygotowanie</a></nav></header>
+  <main>
+    <section class="intro" id="literowanie">
+      <h1>Literowanie</h1>
+      <p>Wpisz słowo lub imię, żeby obejrzeć gest każdej litery.</p>
+    </section>
+    <section class="laboratorium" aria-label="Podgląd animacji">
+      <aside class="panel-ustawien">
+        <div id="panel-slowa">
+          <h2>Twoje słowo</h2>
+          <form id="formularz-slowa" novalidate>
+            <label for="slowo">Imię lub krótkie wyrażenie</label>
+            <input id="slowo" type="text" name="slowo" value="Anna" autocomplete="off" spellcheck="false" aria-describedby="wskazowka-slowa bledy-slowa">
+            <div class="wskazowka-slowa" id="wskazowka-slowa">
+              <span>Spacja i łącznik tworzą przerwę.</span><span id="licznik">4 / 60</span>
+            </div>
+            <button type="submit" id="literuj" hidden disabled>Zastosuj słowo</button>
+            <p id="bledy-slowa" role="alert"></p>
+          </form>
+          <div class="przyklady" aria-label="Przykłady">
+            <button type="button" value="Anna">Anna</button>
+            <button type="button" value="Mateusz">Mateusz</button>
+            <button type="button" value="Łucja">Łucja</button>
+          </div>
+        </div>
+        <div class="poses" id="panel-pary" hidden>
+          <h2>Para znaków</h2>
+        <div class="pose">
+          <label for="od">Litera początkowa</label>
+          <select id="od"></select>
+          <canvas id="podglad-od" width="190" height="190" aria-hidden="true"></canvas>
+        </div>
+        <button id="zamien" class="swap" type="button" aria-label="Zamień litery" title="Zamień litery">⇄</button>
+        <div class="pose">
+          <label for="do">Litera końcowa</label>
+          <select id="do"></select>
+          <canvas id="podglad-do" width="190" height="190" aria-hidden="true"></canvas>
+        </div>
+        </div>
+        <section class="ustawienia" aria-labelledby="ustawienia-tytul">
+          <h2 id="ustawienia-tytul">Ustawienia odtwarzania</h2>
+          <div class="tempo">
+            <label id="tempo-slowo-label" for="tempo-slowo">Tempo</label>
+            <output id="tempo-wartosc" for="tempo-slowo">1×</output>
+            <input id="tempo-slowo" type="range" min=".5" max="1.5" step=".05" value="1">
+            <label id="tempo-label" for="tempo" hidden>Czas przejścia</label>
+            <select id="tempo" hidden>
+              <option value="650">0,65 s</option>
+              <option value="1100" selected>1,10 s</option>
+              <option value="1800">1,80 s</option>
+            </select>
+          </div>
+          <label class="przelacznik">Odbicie lustrzane<input id="lustro" type="checkbox" role="switch"></label>
+          <label class="przelacznik">Odtwarzaj w pętli<input id="petla" type="checkbox" role="switch"></label>
+          <div class="tryby" role="group" aria-label="Tryb odtwarzania">
+            <button id="tryb-slowa" type="button" aria-pressed="true">Słowa</button>
+            <button id="tryb-pary" type="button" aria-pressed="false">Para znaków</button>
+          </div>
+        </section>
+      </aside>
+      <div class="odtwarzacz">
+        <div class="scena">
+          <span class="wodny" id="znak-wodny" aria-hidden="true">A</span>
+          <div class="scena-narzedzia">
+            <label class="kamera"><span class="sr-only">Widok</span><select id="widok"><option value="0">Przód</option><option value="40">Pod kątem</option><option value="85">Bok</option></select></label>
+            <strong id="para" class="para" aria-hidden="true">1 / 4</strong>
+          </div>
+          <canvas id="gest" width="640" height="640" role="img" aria-label="Dłoń w przejściu między literami"></canvas>
+          <span id="opis-znaku" class="opis-znaku"></span>
+          <p id="komunikat" role="status"></p>
+        </div>
+        <div class="pasek">
+          <div id="sekwencja">
+            <h2>Sekwencja liter</h2>
+            <div id="znaki" class="znaki" aria-label="Znaki do przeliterowania"></div>
+          </div>
+          <div class="os">
+            <label class="sr-only" for="czas">Pozycja animacji</label>
+            <input id="czas" type="range" min="0" max="1000" value="0" disabled>
+            <output id="procent" for="czas">0:00 / 0 s</output>
+          </div>
+          <div class="controls">
+            <button id="poczatek" class="ikonowy" type="button" aria-label="Od początku" title="Od początku" disabled>↻</button>
+            <button id="wstecz" class="ikonowy" type="button" aria-label="Poprzedni znak" title="Poprzedni znak" disabled>‹</button>
+            <button id="odtworz" class="primary" type="button" disabled>▶ Odtwórz</button>
+            <button id="dalej" class="ikonowy" type="button" aria-label="Następny znak" title="Następny znak" disabled>›</button>
+            <button id="powtorz" type="button" disabled>Powtórz literę</button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="alfabet" class="alfabet" aria-labelledby="alfabet-tytul">
+      <div class="alfabet-naglowek">
+        <div><h2 id="alfabet-tytul">Alfabet palcowy</h2><p>Wybierz literę, żeby obejrzeć jej animację.</p></div>
+        <div class="filtry" role="group" aria-label="Filtr alfabetu">
+          <button type="button" data-filtr="all" aria-pressed="true">Wszystkie</button>
+          <button type="button" data-filtr="motion" aria-pressed="false">Z ruchem</button>
+          <button type="button" data-filtr="static" aria-pressed="false">Bez ruchu</button>
+        </div>
+      </div>
+      <div class="kafelki" id="kafelki"></div>
+    </section>
+    <footer class="stopka">Mateusz Parciak<br>Prototyp rozwiązania webowego do wizualizacji gestów Polskiego Języka Migowego</footer>
+  </main>
+</body>
+</html>

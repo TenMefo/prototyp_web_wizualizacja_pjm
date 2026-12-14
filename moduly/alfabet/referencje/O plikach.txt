@@ -1,0 +1,22 @@
+Migaj Lab · Alfabet palcowy PJM · Wyraźny kontur
+
+Plansza SVG zawiera 39 obszarów roboczych Inkscape. Katalog „Znaki SVG”
+zawiera 39 gestów na przezroczystym tle, ze wspólnym viewBox 0 0 240 252.
+
+Zgodna struktura do interpolacji obejmuje A, Ą oraz przerysowane znaki B,
+CZ, E, Ę, F, G, L, Ł, M i Y. Grupa gestu ma data-morph="pjm-cubic-24".
+Mapuj elementy przez data-part: dlon, kciuk, wskazujacy, srodkowy,
+serdeczny, maly. W każdej grupie interpoluj osobno data-role="fill"
+(M, 24 krzywe C, Z) oraz data-role="outline" (M, 24 krzywe C).
+Współrzędne ścieżek i punkty data-pivot są w jednostkach viewBox.
+Szczegóły data-role="detail" można wygaszać i ponownie pokazywać.
+Kolejność rysowania warstw kciuka i palców zależy od pozy, zwłaszcza w G i Y.
+Docelowe przejścia z obrotem, zmianą przesłaniania lub zgięciem palców
+wymagają zaprojektowania klatek pośrednich. Pozostałe znaki mają warstwy
+wektorowe całej dłoni i nie mają wspólnej topologii poszczególnych palców.
+
+Kierunki ruchu z referencji są na osobnych warstwach i domyślnie ukryte
+w pojedynczych plikach. Wszystkie pliki są statycznymi układami dłoni.
+
+Źródło układów i kierunków ruchu: załączona plansza „Alfabet polskiego
+języka migowego”, Towarzystwo GEST. Wariant A: zaakceptowany rysunek Migaj Lab.

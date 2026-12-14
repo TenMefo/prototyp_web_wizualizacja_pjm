@@ -1,0 +1,33 @@
+{
+  "id": "migaj-full-body-v1",
+  "height": 1.77,
+  "root": "pelvis",
+  "restTransitionSeconds": 0.30,
+  "body": [
+    ["spine","pelvis",[0,0.22,0],"Kręgosłup"],
+    ["chest","spine",[0,0.24,0],"Klatka piersiowa"],
+    ["neck","chest",[0,0.11,0],"Szyja"],
+    ["head","neck",[0,0.14,0],"Głowa"]
+  ],
+  "paired": [
+    ["shoulder","chest",[0.18,-0.025,0],"Bark"],
+    ["elbow","shoulder",[0.035,-0.285,0.025],"Łokieć"],
+    ["wrist","elbow",[0.018,-0.245,0.05],"Nadgarstek"],
+    ["hip","pelvis",[0.105,0,0],"Biodro"],
+    ["knee","hip",[0.005,-0.43,0.025],"Kolano"],
+    ["ankle","knee",[0,-0.43,-0.025],"Kostka"],
+    ["heel","ankle",[0,-0.065,-0.045],"Pięta"],
+    ["toe","ankle",[0,-0.065,0.14],"Palce stopy"]
+  ],
+  "fingers": [
+    ["thumb",[-0.033,0.025,0.009],[0.033,0.025,0.021],"Kciuk"],
+    ["index",[-0.030,0.082,0],[0.037,0.023,0.018],"Wskazujący"],
+    ["middle",[0,0.090,0],[0.041,0.026,0.019],"Środkowy"],
+    ["ring",[0.023,0.083,0],[0.038,0.024,0.017],"Serdeczny"],
+    ["little",[0.041,0.072,0],[0.028,0.019,0.015],"Mały"]
+  ],
+  "face": ["jawOpen","eyeBlinkLeft","eyeBlinkRight","eyeWideLeft","eyeWideRight","eyeSquintLeft","eyeSquintRight",
+    "browInnerUp","browOuterUpLeft","browOuterUpRight","browDownLeft","browDownRight","mouthSmileLeft","mouthSmileRight",
+    "mouthFrownLeft","mouthFrownRight","mouthPucker","mouthFunnel","mouthPressLeft","mouthPressRight","mouthLeft","mouthRight",
+    "eyeLookInLeft","eyeLookOutLeft","eyeLookInRight","eyeLookOutRight","eyeLookUpLeft","eyeLookUpRight","eyeLookDownLeft","eyeLookDownRight"]
+}

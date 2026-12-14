@@ -1,0 +1,47 @@
+# Local dependencies, environments and machine artifacts
+.venv/
+venv/
+node_modules/
+__pycache__/
+*.py[cod]
+.DS_Store
+.env
+.env.*
+*.log
+*.tmp
+*.part
+.playwright/
+test-results/
+playwright-report/
+
+# Private original recordings, raw observations and local diagnostics.
+# Permission to process the recordings is not permission to redistribute them.
+/1_Reference_Migaj/
+/1. Referencje - Migaj
+*.mkv
+*.mp4
+*.mov
+*.avi
+*.m4v
+*.webm
+/dane/*
+
+# Curated runtime data: both the base export (reproducible correction) and
+# the currently active corrected animations. Keep their original indexes.
+# Before publishing these derived assets, confirm permission to distribute them.
+!/dane/README.md
+!/dane/RAPORT.md
+!/dane/raport-obrotow.json
+!/dane/raport-obrotow.csv
+!/dane/biblioteka/
+/dane/biblioteka/*
+!/dane/biblioteka/index.json
+!/dane/biblioteka/l[0-9][0-9]-*.json
+!/dane/biblioteka/korekta-obrotow-v3/
+/dane/biblioteka/korekta-obrotow-v3/*
+!/dane/biblioteka/korekta-obrotow-v3/index.json
+!/dane/biblioteka/korekta-obrotow-v3/l[0-9][0-9]-*.json
+
+# Model weights larger than Git hosting limits are downloaded separately.
+# Keep the small MediaPipe .task models, VRM, graphics, and licenses in Git.
+/moduly/llm/modele/*.gguf
